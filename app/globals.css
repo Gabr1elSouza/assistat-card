@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-abreu: #003c82;
+  --color-abreu-ink: #04203f;
+  --color-ac-red: #ea002a;
+  --color-ok: #16a34a;
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-condensed);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #04203f;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  font-family: var(--font-barlow), sans-serif;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-10px);
+  }
+  40% {
+    transform: translateX(10px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.45s ease-in-out;
+}
