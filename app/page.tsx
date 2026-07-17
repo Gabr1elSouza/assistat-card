@@ -5,8 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { HOME_PHOTOS, QUESTIONS } from "./questions";
 
-const LOGO_ABREU = "/assist-card/logos/logo-abreu-branca.png";
-const LOGO_AC = "/assist-card/logos/logo-ac-branca.png";
+const LOGO_ABREU = "/assist-card/logos/logo-abreu-branca-trim.png";
+const LOGO_AC = "/assist-card/logos/logo-ac-branca-trim.png";
+const LOGO_ARENA = "/assist-card/logos/logo-arena-abreu-trim.png";
 const QR_CODE = "/assist-card/qr-code.png";
 const RESULT_PHOTO = "/assist-card/turquia-1.jpg";
 
@@ -214,7 +215,7 @@ export default function MissaoImprevistoZero() {
 
   const optionClasses = (index: number) => {
     if (picked === null) {
-      return "bg-white border-abreu-ink/15 text-abreu-ink active:scale-[0.98]";
+      return "bg-white border-ac-red text-abreu-ink active:scale-[0.98]";
     }
     if (index === question.correctIndex) {
       return "bg-ok border-ok text-white";
@@ -222,7 +223,7 @@ export default function MissaoImprevistoZero() {
     if (index === picked) {
       return "bg-ac-red border-ac-red text-white animate-shake";
     }
-    return "bg-white border-abreu-ink/10 text-abreu-ink/40";
+    return "bg-white border-ac-red/30 text-abreu-ink/40";
   };
 
   return (
@@ -245,9 +246,14 @@ export default function MissaoImprevistoZero() {
 
       {/* Logos das marcas */}
       <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-center gap-[1.7vh] pt-[4vh]">
-        <img src={LOGO_ABREU} alt="Abreu" className="h-[5.5vh] w-auto" />
+        <img src={LOGO_ABREU} alt="Abreu" className="h-[5vh] w-auto" />
         <div className="h-[5vh] w-px bg-white/40" />
-        <img src={LOGO_AC} alt="Assist Card" className="h-[5vh] w-auto" />
+        <img src={LOGO_AC} alt="Assist Card" className="h-[4.5vh] w-auto" />
+      </div>
+
+      {/* Logo do evento */}
+      <div className="absolute bottom-0 inset-x-0 z-20 flex justify-center pb-[1.6vh]">
+        <img src={LOGO_ARENA} alt="Arena Abreu 2026" className="h-[8vh] w-auto" />
       </div>
 
       {/* --- TELA INICIAL --- */}
@@ -294,7 +300,7 @@ export default function MissaoImprevistoZero() {
         {stage === "quiz" && (
           <motion.div
             key={`question-${qIndex}`}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-start px-[2.8vh] pt-[12.5vh] pb-[3vh]"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-start px-[2.8vh] pt-[12.5vh] pb-[11vh]"
             initial={{ opacity: 0, x: 80 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -80 }}
@@ -303,8 +309,8 @@ export default function MissaoImprevistoZero() {
             <FlightProgress current={qIndex} />
 
             {/* Cartão de embarque da pergunta */}
-            <div className="mt-[4.5vh] w-full bg-white rounded-[2.5vh] shadow-2xl overflow-hidden">
-              <div className="flex items-center justify-between px-[2.25vh] py-[1.4vh] bg-abreu">
+            <div className="mt-[2.5vh] w-full bg-white rounded-[2.5vh] shadow-2xl overflow-hidden border-4 border-ac-red">
+              <div className="flex items-center justify-between px-[2.25vh] py-[1.4vh] bg-ac-red">
                 <span className="font-display font-bold uppercase tracking-[0.25em] text-[2vh] text-white">
                   Pergunta {String(qIndex + 1).padStart(2, "0")}/
                   {String(QUESTIONS.length).padStart(2, "0")}
@@ -314,25 +320,25 @@ export default function MissaoImprevistoZero() {
                 </span>
               </div>
 
-              <div className="px-[2.25vh] py-[2.6vh] border-b-2 border-dashed border-abreu-ink/20">
-                <p className="text-abreu-ink font-display font-bold text-[3vh] leading-tight">
+              <div className="px-[2.25vh] py-[1.9vh] border-b-2 border-dashed border-abreu-ink/20">
+                <p className="text-abreu-ink font-display font-bold text-[2.8vh] leading-tight">
                   {question.text}
                 </p>
               </div>
 
-              <div className="flex flex-col gap-[1.6vh] px-[2.25vh] py-[2.6vh]">
+              <div className="flex flex-col gap-[1.3vh] px-[2.25vh] py-[1.9vh]">
                 {question.options.map((option, index) => (
                   <button
                     key={index}
                     onClick={() => handleAnswer(index)}
-                    className={`flex items-center gap-[1.7vh] text-left rounded-[2vh] border-2 px-[1.7vh] py-[1.9vh] transition-colors duration-300 ${optionClasses(index)}`}
+                    className={`flex items-center gap-[1.7vh] text-left rounded-[2vh] border-2 px-[1.7vh] py-[1.4vh] transition-colors duration-300 ${optionClasses(index)}`}
                   >
                     <span
                       className={`shrink-0 flex items-center justify-center w-[4.6vh] h-[4.6vh] rounded-full font-display font-black text-[2.6vh] ${
                         picked !== null &&
                         (index === question.correctIndex || index === picked)
                           ? "bg-white/25 text-white"
-                          : "bg-abreu text-white"
+                          : "bg-ac-red text-white"
                       }`}
                     >
                       {OPTION_LETTERS[index]}
@@ -345,7 +351,7 @@ export default function MissaoImprevistoZero() {
               </div>
             </div>
 
-            <div className="h-[5vh] mt-[2vh] flex items-center">
+            <div className="h-[5vh] mt-[1.2vh] flex items-center">
               <AnimatePresence>
                 {picked !== null && (
                   <motion.p
@@ -399,11 +405,11 @@ export default function MissaoImprevistoZero() {
                   : "Escaneie o QR code, conheça melhor os benefícios da ASSIST CARD e retire um brinde na festa."}
               </p>
 
-              <div className="mt-[2.5vh] p-[1vh] rounded-[2vh] border-4 border-abreu">
+              <div className="mt-[2.5vh] p-[1vh] rounded-[2vh] border-4 border-ac-red">
                 <img
                   src={QR_CODE}
                   alt="QR code — benefícios Assist Card"
-                  className="w-[26vh] h-[26vh]"
+                  className="w-[20vh] h-[20vh]"
                 />
               </div>
               <p className="mt-[1.2vh] font-display font-bold uppercase tracking-[0.2em] text-[1.9vh] text-abreu-ink/60">

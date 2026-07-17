@@ -19,7 +19,7 @@ export const QUESTIONS: Question[] = [
   {
     text: "Quais dos planos abaixo dão acesso às Salas VIP?",
     options: [
-      "Planos Internacionais com coberturas de até USD 150K",
+      "Planos Internacionais com cobertura de até USD 150K",
       "Planos Internacionais com coberturas de USD 250K e 1MM",
       "Plano Internacional com cobertura de USD 500K",
     ],
